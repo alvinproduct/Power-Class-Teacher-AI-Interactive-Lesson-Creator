@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #000000;
+  --color-sidebar: #0A0A0A;
+  --color-accent-olive: #FFFFFF;
+  --color-accent-terracotta: #333333;
+  --color-text: #F3F4F6;
+  --color-border: #27272A;
+  
+  --font-serif: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  --color-bg: #000000;
+  --color-sidebar: #0A0A0A;
+  --color-accent-olive: #FFFFFF;
+  --color-accent-terracotta: #333333;
+  --color-text: #F3F4F6;
+  --color-border: #27272A;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply antialiased selection:bg-white selection:text-black;
+  }
+}
+
+.serif {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: none;
+}
+
+.dot-pattern {
+  background-image: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body, .print-container {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+  .print-page-break {
+    page-break-after: always;
+  }
+  /* Ensure markdown content renders well when printing */
+  .prose {
+    max-width: 100% !important;
+  }
+}
+
+.markdown-body h1 { @apply text-2xl font-bold mt-6 mb-4; }
+.markdown-body h2 { @apply text-xl font-semibold mt-5 mb-3; }
+.markdown-body h3 { @apply text-lg font-medium mt-4 mb-2; }
+.markdown-body p { @apply mb-4 leading-relaxed; }
+.markdown-body ul { @apply list-disc pl-6 mb-4; }
+.markdown-body ol { @apply list-decimal pl-6 mb-4; }
+.markdown-body li { @apply mb-1; }
+.markdown-body blockquote { @apply border-l-4 border-[var(--color-border)] pl-4 italic opacity-80 my-4; }
+.markdown-body strong { @apply font-semibold; }
+.markdown-body em { @apply italic; }
+.markdown-body table { @apply w-full text-left border-collapse my-4; }
+.markdown-body th, .markdown-body td { border: 1px solid var(--color-border); @apply py-2 px-3; }
+.markdown-body th { background-color: var(--color-sidebar); @apply font-semibold; }
